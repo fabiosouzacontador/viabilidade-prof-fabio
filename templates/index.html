@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Viabilidade - Prof. Fabio Souza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-brand">
+            <img src="{{ url_for('static', filename='avatar.jpeg') }}" alt="Professor Fabio" class="avatar-img">
+            
+            <div class="brand-text">
+                <div class="logo-texto">Professor<br>Fabio Souza</div>
+                <div class="logo-sub">Soluções Empreendedoras</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3436; margin-top: 0;">Diagnóstico de Viabilidade</h2>
+        <p style="text-align: center; color: #636e72; margin-bottom: 30px;">
+            Responda com sinceridade para receber um plano de ação personalizado.
+        </p>
+
+        <form method="POST">
+            <div class="pergunta">
+                <label><strong>1. Análise de Mercado e Concorrência</strong></label><br>
+                <div style="margin-top: 10px;">
+                    <input type="radio" name="concorrencia" value="sim" onchange="mostrar('conc')" required> Sim, já avaliei.
+                    <input type="radio" name="concorrencia" value="nao" onchange="esconder('conc')"> Não avaliei.
+                </div>
+                <div id="conc" class="opcoes">
+                    <label><input type="checkbox" name="conc_opcoes" value="concorrentes"> Identifiquei quem são meus concorrentes</label><br>
+                    <label><input type="checkbox" name="conc_opcoes" value="swot"> Fiz análise de Forças e Fraquezas (SWOT)</label><br>
+                    <label><input type="checkbox" name="conc_opcoes" value="diferencial"> Tenho um diferencial claro (por que eu?)</label><br>
+                    <label><input type="checkbox" name="conc_opcoes" value="lacunas"> Encontrei uma falha no mercado para explorar</label>
+                </div>
+            </div>
+
+            <div class="pergunta">
+                <label><strong>2. Conhecimento do Público-Alvo</strong></label><br>
+                <div style="margin-top: 10px;">
+                    <input type="radio" name="clientes" value="sim" onchange="mostrar('clientes')" required> Sim, conheço bem.
+                    <input type="radio" name="clientes" value="nao" onchange="esconder('clientes')"> Não conheço.
+                </div>
+                <div id="clientes" class="opcoes">
+                    <label><input type="checkbox" name="clientes_opcoes" value="perfil"> Sei a idade/gênero/localização (Perfil)</label><br>
+                    <label><input type="checkbox" name="clientes_opcoes" value="necessidades"> Sei quais problemas eles precisam resolver</label><br>
+                    <label><input type="checkbox" name="clientes_opcoes" value="habitoss"> Sei onde e como eles compram</label><br>
+                    <label><input type="checkbox" name="clientes_opcoes" value="persona"> Criei o perfil do "Cliente Ideal" (Persona)</label>
+                </div>
+            </div>
+
+            <div class="pergunta">
+                <label><strong>3. Estratégia de Marketing</strong></label><br>
+                <div style="margin-top: 10px;">
+                    <input type="radio" name="marketing" value="sim" onchange="mostrar('marketing')" required> Sim, tenho estratégia.
+                    <input type="radio" name="marketing" value="nao" onchange="esconder('marketing')"> Não tenho.
+                </div>
+                <div id="marketing" class="opcoes">
+                    <label><input type="checkbox" name="marketing_opcoes" value="posicionamento"> Defini como minha marca será vista</label><br>
+                    <label><input type="checkbox" name="marketing_opcoes" value="canais"> Escolhi onde vou vender (Insta, Zap, Loja)</label><br>
+                    <label><input type="checkbox" name="marketing_opcoes" value="fidelizacao"> Tenho um plano para o cliente voltar</label><br>
+                    <label><input type="checkbox" name="marketing_opcoes" value="metricas"> Sei como medir se está dando certo</label>
+                </div>
+            </div>
+
+            <div class="pergunta">
+                <label><strong>4. Estrutura Operacional</strong></label><br>
+                <div style="margin-top: 10px;">
+                    <input type="radio" name="estrutura" value="sim" onchange="mostrar('estrutura')" required> Sim, possuo estrutura.
+                    <input type="radio" name="estrutura" value="nao" onchange="esconder('estrutura')"> Não possuo.
+                </div>
+                <div id="estrutura" class="opcoes">
+                    <label><input type="checkbox" name="estrutura_opcoes" value="local"> Tenho local (físico ou digital) adequado</label><br>
+                    <label><input type="checkbox" name="estrutura_opcoes" value="equipe"> Tenho equipe ou parceiros capacitados</label><br>
+                    <label><input type="checkbox" name="estrutura_opcoes" value="tecnologia"> Tenho os equipamentos/ferramentas certos</label><br>
+                    <label><input type="checkbox" name="estrutura_opcoes" value="processos"> Sei exatamente o passo-a-passo da operação</label>
+                </div>
+            </div>
+
+            <div class="pergunta">
+                <label><strong>5. Planejamento Financeiro</strong></label><br>
+                <div style="margin-top: 10px;">
+                    <input type="radio" name="financeiro" value="sim" onchange="mostrar('financeiro')" required> Sim, planejei.
+                    <input type="radio" name="financeiro" value="nao" onchange="esconder('financeiro')"> Não planejei.
+                </div>
+                <div id="financeiro" class="opcoes">
+                    <label><input type="checkbox" name="financeiro_opcoes" value="faturamento"> Fiz projeção de quanto vou vender</label><br>
+                    <label><input type="checkbox" name="financeiro_opcoes" value="fluxo"> Montei o Fluxo de Caixa (Entradas e Saídas)</label><br>
+                    <label><input type="checkbox" name="financeiro_opcoes" value="ponto"> Calculei o Ponto de Equilíbrio (Zero a Zero)</label><br>
+                    <label><input type="checkbox" name="financeiro_opcoes" value="roi"> Sei em quanto tempo recupero o investimento</label>
+                </div>
+            </div>
+
+            <button type="submit">📊 Gerar Relatório de Viabilidade</button>
+        </form>
+    </div>
+
+    <script>
+        function mostrar(id) { document.getElementById(id).style.display = "block"; }
+        function esconder(id) { document.getElementById(id).style.display = "none"; }
+    </script>
+</body>
+</html>

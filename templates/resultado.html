@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Gerencial - Prof. Fabio Souza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header-brand">
+            <img src="{{ url_for('static', filename='avatar.jpeg') }}" alt="Professor Fabio" class="avatar-img">
+            
+            <div class="brand-text">
+                <div class="logo-texto">Professor<br>Fabio Souza</div>
+                <div class="logo-sub">Soluções Empreendedoras</div>
+            </div>
+        </div>
+
+        <div class="box-resultado" style="border: 1px solid {{ cor }}; border-left: 10px solid {{ cor }};">
+            <h1 style="color: {{ cor }}">Viabilidade {{ nivel }}</h1>
+            <h2>Score: {{ pontuacao }} / 100</h2>
+            <p>{{ recomendacao }}</p>
+        </div>
+
+        <div class="grafico-container" style="max-width: 450px; margin: 20px auto;">
+            <canvas id="graficoRadar"></canvas>
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+        <h3 style="color: #2d3436;">📌 Diagnóstico Detalhado por Área</h3>
+        <div class="lista-cards">
+            {% for item in detalhes %}
+            <div class="card-diagnostico" style="border-left-color: {{ item.cor }};">
+                <span class="status-badge" style="background-color: {{ item.cor }};">
+                    {{ item.status }}
+                </span>
+                <h4>{{ item.nome }} ({{ item.pts }} pts)</h4>
+                
+                <p class="texto-analise">{{ item.texto }}</p>
+                <span class="texto-acao">💡 <strong>Recomendação:</strong> {{ item.acao }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="box-plano">
+            <h3 style="margin-top: 0;">🚀 Plano de Ação Imediato</h3>
+            <ul style="list-style: none; padding: 0;">
+                {% for acao in plano_acao_macro %}
+                <li style="margin-bottom: 10px;">{{ acao | safe }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;" class="no-print">
+            <button onclick="window.print()" style="background-color: #2d3436; width: auto; margin-right: 10px;">🖨️ Salvar Relatório PDF</button>
+            <a href="/"><button style="width: auto;">🔄 Nova Análise</button></a>
+        </div>
+    </div>
+
+    <script>
+        // Recebe os dados do Python
+        const notas = {{ notas_pilares | tojson }};
+        const ctx = document.getElementById('graficoRadar').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'radar', // Gráfico tipo Teia/Radar
+            data: {
+                labels: ['Mercado', 'Clientes', 'Marketing', 'Operação', 'Finanças'],
+                datasets: [{
+                    label: 'Maturidade do Negócio',
+                    data: notas,
+                    backgroundColor: 'rgba(241, 196, 15, 0.4)', // Dourado transparente
+                    borderColor: '#f1c40f', // Borda Dourada
+                    pointBackgroundColor: '#2d3436', // Pontos Escuros
+                    borderWidth: 2,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 20, // Garante escala fixa até 20
+                        ticks: { display: false, stepSize: 5 } // Remove números do eixo para limpar o visual
+                    }
+                },
+                plugins: { legend: { display: false } } // Remove legenda desnecessária
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f7f6; /* Fundo cinza claro moderno */
+    padding: 20px;
+    margin: 0;
+    color: #2d3436;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* --- CABEÇALHO PREMIUM (CARVÃO & DOURADO) --- */
+.header-brand {
+    background-color: #2d3436; /* Fundo Cinza Carvão */
+    padding: 20px;
+    border-radius: 12px;
+    border-bottom: 4px solid #f1c40f; /* Faixa Dourada */
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza o bloco */
+}
+
+/* REGRA QUE CONTROLA O TAMANHO DA IMAGEM */
+.avatar-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%; /* Deixa redonda */
+    object-fit: cover; /* Garante que a foto não distorça */
+    border: 3px solid #f1c40f; /* Borda Dourada */
+    margin-right: 20px;
+}
+
+.brand-text {
+    text-align: left;
+}
+
+.logo-texto {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f1c40f; /* Dourado */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.logo-sub {
+    font-size: 16px;
+    color: #dfe6e9; /* Cinza claro */
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+/* --- FORMULÁRIO --- */
+.pergunta {
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.pergunta label strong {
+    font-size: 18px;
+    color: #2d3436;
+}
+
+.opcoes {
+    margin-top: 15px;
+    margin-left: 10px;
+    display: none; /* Escondido por padrão */
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #f1c40f;
+}
+
+.opcoes label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+button {
+    background-color: #2d3436; /* Botão escuro */
+    color: #f1c40f; /* Texto dourado */
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 20px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+button:hover {
+    background-color: #f1c40f; /* Inverte as cores ao passar o mouse */
+    color: #2d3436;
+    transform: translateY(-2px);
+}
+
+/* --- PÁGINA DE RESULTADOS --- */
+.box-resultado {
+    padding: 30px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+    background: #fff;
+}
+
+.box-resultado h1 { margin: 0; font-size: 32px; }
+.box-resultado h2 { margin: 10px 0; color: #555; }
+.box-resultado p { font-size: 18px; margin-top: 20px; }
+
+/* Cards de Diagnóstico */
+.lista-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card-diagnostico {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 6px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.status-badge {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: white;
+    float: right;
+}
+
+.card-diagnostico h4 { margin: 0 0 10px 0; color: #2d3436; font-size: 18px; }
+.texto-analise { margin-bottom: 15px; color: #636e72; }
+
+.texto-acao {
+    display: block;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #2980b9;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+/* Plano de Ação Macro */
+.box-plano {
+    background: #fff;
+    border: 2px dashed #bdc3c7;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.box-plano li {
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Ajustes para Impressão */
+@media print {
+    .no-print, button { display: none !important; }
+    body, .container { background: white; box-shadow: none; margin: 0; padding: 0; }
+    .header-brand { background: none; border-bottom: 2px solid #333; color: #000; }
+    .logo-texto, .logo-sub { color: #000 !important; text-shadow: none !important; }
+    .avatar-img { border: none; }
+}
